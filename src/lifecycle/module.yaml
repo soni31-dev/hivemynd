@@ -1,0 +1,12 @@
+name: lifecycle
+description: Lifecycle module - 4-phase agile workflow (Analysis, Planning, Solutioning, Implementation)
+version: 1.0.0
+config:
+  path: "{project-root}/_hivemynd/lifecycle/config.yaml"
+  prompts:
+    - key: output_folder
+      prompt: "Where should planning artifacts be saved?"
+      default: "docs"
+    - key: planning_artifacts
+      prompt: "Where should planning documents be stored?"
+      default: "docs/planning"

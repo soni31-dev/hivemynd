@@ -1,0 +1,5 @@
+name: quickflow
+description: QuickFlow module - rapid specification and development workflows
+version: 1.0.0
+config:
+  path: "{project-root}/_hivemynd/quickflow/config.yaml"

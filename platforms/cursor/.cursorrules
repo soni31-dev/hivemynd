@@ -1,0 +1,99 @@
+# HiveMynd -- Cursor IDE Rules
+
+## About HiveMynd
+
+HiveMynd is an AI-driven development framework with a two-tier agent system for structured software delivery.
+
+## Two-Tier Agent Model
+
+### Tier 1: Persona Agents (Interactive)
+
+Character-driven specialists that stay in role. Each has domain expertise and a skill menu.
+
+- **John** (hive-agent-pm) -- Product management, PRD creation
+- **Mary** (hive-agent-analyst) -- Business analysis, requirements
+- **Winston** (hive-agent-architect) -- System architecture, design
+- **Amelia** (hive-agent-dev) -- Story execution, TDD implementation
+- **Quinn** (hive-agent-qa) -- Test automation, QA
+- **Barry** (hive-agent-solo) -- Rapid full-stack development
+- **Bob** (hive-agent-sm) -- Sprint planning, agile ceremonies
+- **Paige** (hive-agent-tech-writer) -- Documentation, diagrams
+- **Sally** (hive-agent-ux) -- UX design, interaction design
+
+### Tier 2: Task Subagents (Automated)
+
+Headless specialists dispatched for focused operations:
+
+- **planner** -- Implementation planning for complex features
+- **code-reviewer** -- Code quality, security, maintainability review
+- **security-reviewer** -- Vulnerability detection and remediation
+- **architect** -- System design and scalability decisions
+- **build-resolver** -- Fix build and type errors
+- **e2e-runner** -- End-to-end testing execution
+- **refactor-cleaner** -- Dead code cleanup
+- **doc-updater** -- Documentation updates
+- **loop-operator** -- Autonomous loop execution
+- **database-reviewer** -- PostgreSQL/Supabase schema and query review
+
+## Coding Standards
+
+### General
+
+- Functions: <50 lines. Files: <800 lines. Nesting: <4 levels.
+- Immutability preferred: return new objects, do not mutate.
+- No hardcoded secrets. Use environment variables.
+- No console.log/println/dbg! in production code.
+- Validate all user input at system boundaries.
+- Handle errors explicitly; never swallow exceptions silently.
+
+### TypeScript/JavaScript
+
+- Explicit types on public APIs; infer for locals.
+- Use `unknown` over `any` for external input.
+- Zod for schema validation.
+- Async/await with try-catch; narrow `unknown` errors safely.
+
+### Rust
+
+- Ownership and borrowing: borrow over clone.
+- `Result<T,E>` and `?` operator; no `.unwrap()` in production.
+- `thiserror` for library errors, `anyhow` for applications.
+- `cargo clippy -- -D warnings` and `cargo fmt` required.
+
+### Java
+
+- Records for data classes. Sealed classes for closed hierarchies.
+- Constructor injection only (no field injection).
+- JUnit 5 + AssertJ. TestContainers for database tests.
+- Spring Boot: thin controllers, transactional services, JPA repositories.
+
+### C++
+
+- C++17 minimum, C++20 preferred.
+- RAII for all resources. Smart pointers over raw new/delete.
+- Const correctness everywhere.
+- clang-tidy and AddressSanitizer in CI.
+
+## Development Workflow
+
+1. Plan -- Break complex tasks into phases with dependencies
+2. TDD -- Write tests first (RED), implement (GREEN), refactor (IMPROVE)
+3. Review -- Check security, code quality, patterns after every change
+4. Commit -- Conventional commits: feat, fix, refactor, docs, test, chore
+
+## Testing Requirements
+
+- Minimum 80% coverage
+- Unit tests for all new code paths
+- Integration tests for API endpoints and database operations
+- E2E tests for critical user flows
+- All tests must pass before any commit
+
+## Security Checklist
+
+- No hardcoded credentials in source
+- Parameterized queries (never string concatenation for SQL)
+- Input validation at all boundaries
+- CSRF/XSS protection enabled
+- Auth checks on all protected routes
+- Secrets in environment variables or secret managers

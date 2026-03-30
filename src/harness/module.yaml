@@ -1,0 +1,12 @@
+name: harness
+description: Harness module - coding skills, commands, rules, and hooks for development
+version: 1.0.0
+config:
+  path: "{project-root}/_hivemynd/harness/config.yaml"
+  prompts:
+    - key: primary_language
+      prompt: "What is the primary programming language?"
+      default: "typescript"
+    - key: hook_profile
+      prompt: "Hook profile (minimal/standard/strict)?"
+      default: "standard"

@@ -1,0 +1,18 @@
+name: core
+description: Core module - persona agents, task subagents, skills, and data
+version: 1.0.0
+config:
+  path: "{project-root}/_hivemynd/core/config.yaml"
+  prompts:
+    - key: user_name
+      prompt: "What is your name?"
+      default: "User"
+    - key: communication_language
+      prompt: "What language should agents communicate in?"
+      default: "English"
+    - key: document_output_language
+      prompt: "What language should documents be written in?"
+      default: "English"
+    - key: user_skill_level
+      prompt: "What is your technical skill level? (beginner/intermediate/advanced)"
+      default: "intermediate"

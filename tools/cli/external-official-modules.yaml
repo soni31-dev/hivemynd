@@ -1,0 +1,53 @@
+# This file allows these modules under hive-code-org to also be installed with the bmad method installer, while
+# allowing us to keep the source of these projects in separate repos.
+
+modules:
+  hive-builder:
+    url: https://github.com/hive-code-org/hive-builder
+    module-definition: src/module.yaml
+    code: bmb
+    name: "BMad Builder"
+    description: "Agent and Builder"
+    defaultSelected: false
+    type: hive-org
+    npmPackage: hive-builder
+
+  hive-creative-intelligence-suite:
+    url: https://github.com/hive-code-org/hive-module-creative-intelligence-suite
+    module-definition: src/module.yaml
+    code: cis
+    name: "BMad Creative Intelligence Suite"
+    description: "Creative tools for writing, brainstorming, and more"
+    defaultSelected: false
+    type: hive-org
+    npmPackage: hive-creative-intelligence-suite
+
+  hive-game-dev-studio:
+    url: https://github.com/hive-code-org/hive-module-game-dev-studio.git
+    module-definition: src/module.yaml
+    code: gds
+    name: "BMad Game Dev Studio"
+    description: "Game development agents and workflows"
+    defaultSelected: false
+    type: hive-org
+    npmPackage: hive-game-dev-studio
+
+  hive-method-test-architecture-enterprise:
+    url: https://github.com/hive-code-org/hive-method-test-architecture-enterprise
+    module-definition: src/module.yaml
+    code: tea
+    name: "Test Architect"
+    description: "Master Test Architect for quality strategy, test automation, and release gates"
+    defaultSelected: false
+    type: hive-org
+    npmPackage: hive-method-test-architecture-enterprise
+
+  whiteport-design-studio:
+    url: https://github.com/hive-code-org/hive-method-wds-expansion
+    module-definition: src/module.yaml
+    code: wds
+    name: "Whiteport Design Studio (For UX Professionals)"
+    description: "Whiteport Design Studio (For UX Professionals)"
+    defaultSelected: false
+    type: community
+    npmPackage: hive-method-wds-expansion

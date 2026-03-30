@@ -1,0 +1,17 @@
+{
+  "name": "hivemynd",
+  "version": "1.0.0",
+  "description": "Unified AI development framework merging structured agile lifecycle with coding harness",
+  "main": "install.sh",
+  "bin": {
+    "hivemynd": "./install.sh"
+  },
+  "scripts": {
+    "install": "bash install.sh"
+  },
+  "keywords": ["ai", "development", "framework", "agile", "agents"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
